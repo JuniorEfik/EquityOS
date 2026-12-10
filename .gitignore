@@ -1,0 +1,22 @@
+node_modules/
+.next/
+.netlify/
+out/
+coverage/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+contracts/cache/
+contracts/out/
+contracts/broadcast/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Project documentation stays local except for the root README.
+/docs/
+/implement-stage/
+*.[mM][dD]
+!/README.md

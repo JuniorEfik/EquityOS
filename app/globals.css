@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root { --background: #090c0b; --foreground: #f3f5f2; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; background: var(--background); color: var(--foreground); font-family: Inter, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #c7f36b; color: #090c0b; }
+button, a, input, textarea, select { outline-offset: 4px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+@layer components {
+  .site-container { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
+  .panel { @apply border border-white/[0.1] bg-[#101412]; }
+  .label { @apply text-[10px] font-medium uppercase tracking-[0.17em] text-zinc-500; }
+  .button-primary { @apply inline-flex items-center justify-center gap-2 bg-lime-300 px-4 py-2.5 text-sm font-semibold text-[#0a0d0b] transition-colors hover:bg-lime-200 disabled:opacity-40; }
+  .button-secondary { @apply inline-flex items-center justify-center gap-2 border border-white/[0.14] bg-white/[0.02] px-3 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.05] disabled:opacity-40; }
+  .button-icon { @apply inline-flex h-10 w-10 items-center justify-center border border-white/10 text-zinc-300 hover:bg-white/5; }
+  .field { @apply w-full border border-white/[0.12] bg-[#0b0f0d] px-3.5 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-lime-300/60 focus:outline-none; }
+  .tag { @apply inline-flex items-center gap-1.5 border border-white/10 px-2 py-1 text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-400; }
+  .metric-value { @apply mt-2 text-2xl font-medium tracking-[-0.04em] text-zinc-100; }
+}
+.grid-surface { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 44px 44px; }
+.text-balance { text-wrap: balance; }
+.scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #37433b; }

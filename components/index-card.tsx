@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { RegistryIndex } from "@/lib/indexes";
+import { formatBasisPoints, formatDate, shortenAddress } from "@/lib/format";
+
+export function IndexCard({ index }: { index: RegistryIndex }) {
+  return <Link href={`/indexes/${index.indexId.toString()}`} className="panel group flex h-full flex-col p-5 transition-colors hover:border-lime-300/35"><div className="flex items-center justify-between"><span className="tag">#{index.indexId.toString()} · v{index.version.toString()}</span><span className={`h-2 w-2 rounded-full ${index.active ? "bg-lime-300" : "bg-amber-300"}`} title={index.active ? "Active" : "Inactive"} /></div><h2 className="mt-5 text-xl font-medium tracking-[-0.03em] group-hover:text-lime-200">{index.name}</h2><p className="mt-3 line-clamp-2 min-h-10 text-xs leading-5 text-zinc-500">{index.description || "No methodology description provided."}</p><div className="mt-6 space-y-2">{index.constituents.slice(0, 4).map((constituent) => <div key={constituent.tokenAddress} className="flex items-center gap-3 text-[11px]"><span className="min-w-0 flex-1 truncate font-mono text-zinc-500">{shortenAddress(constituent.tokenAddress)}</span><span className="font-mono text-zinc-300">{formatBasisPoints(constituent.weightBps)}</span></div>)}</div><div className="mt-auto flex items-end justify-between border-t border-white/10 pt-5 text-[11px] text-zinc-600"><div><p>{index.constituents.length} constituents</p><p className="mt-1">By {shortenAddress(index.creator)}</p><p className="mt-1">Updated {formatDate(Number(index.updatedAt) * 1000)}</p></div><ArrowUpRight size={17} className="text-zinc-600 group-hover:text-lime-300" /></div></Link>;
+}
